@@ -28,7 +28,7 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
   const other = norwegian ? 'en' : 'nb';
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = `${copy.title} · MovieWatcht 2.0 · ${copy.draft}`;
+    document.title = `${copy.title} · MovieWatcht · ${copy.draft}`;
   }, [language, copy]);
 
   const ids = copy.sections.map((section) => section.id);
@@ -59,7 +59,7 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
         </div>
         <div className='sections'>
           <div className='actions'>
-            <span>MovieWatcht 2.0 · {copy.draft}</span>
+            <span>{copy.draft}</span>
             <button type='button' onClick={() => setOpen(allOpen ? [] : ids)}>
               {allOpen ? copy.collapse : copy.expand}
             </button>
