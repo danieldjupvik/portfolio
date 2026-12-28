@@ -41,7 +41,7 @@ const MovieWatcht = () => {
 
         <div className='subpage-footer'>
           <p>
-            <a href='/privacy'>Privacy Policy</a>
+            <a href='/privacy?from=moviewatcht'>Privacy Policy</a>
           </p>
         </div>
       </div>

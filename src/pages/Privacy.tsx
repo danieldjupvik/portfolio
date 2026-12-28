@@ -1,6 +1,7 @@
 import '../scss/privacy.scss';
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   Globe,
   HardDrive,
   Mail,
@@ -37,15 +38,28 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
     return ids.filter((id) => selected?.includes(id));
   });
   const allOpen = open.length === ids.length;
+  const fromPortfolio = new URLSearchParams(location.search).get('from') === 'moviewatcht';
   const link =
-    (norwegian ? '/privacy' : '/privacy/nb') + (open.length ? '#open=' + open.join(',') : '');
+    (norwegian ? '/privacy' : '/privacy/nb') +
+    (fromPortfolio ? '?from=moviewatcht' : '') +
+    (open.length ? '#open=' + open.join(',') : '');
 
   return (
     <>
       <meta name='robots' content='noindex' />
       <meta name='theme-color' content='#101012' />
       <header>
-        <strong>MovieWatcht</strong>
+        {fromPortfolio ? (
+          <a
+            href='/moviewatcht'
+            aria-label={norwegian ? 'Tilbake til MovieWatcht' : 'Back to MovieWatcht'}
+          >
+            <ArrowLeft aria-hidden />
+            <strong>MovieWatcht</strong>
+          </a>
+        ) : (
+          <strong>MovieWatcht</strong>
+        )}
         <a href={link} hrefLang={other} lang={other}>
           <Globe aria-hidden />
           {norwegian ? 'English' : 'Bokmål'}
