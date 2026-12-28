@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { SubPageHeader } from '../components/SubPageHeader';
 import downloadAppStore from '../assets/img/app-store.png';
 import downloadGooglePlay from '../assets/img/download-google-play-store-logo.png';
@@ -42,7 +41,7 @@ const MovieWatcht = () => {
 
         <div className='subpage-footer'>
           <p>
-            <Link to='/privacy'>Privacy Policy</Link>
+            <a href='/privacy'>Privacy Policy</a>
           </p>
         </div>
       </div>
