@@ -6,6 +6,7 @@ import AI from '@/pages/AI';
 import AIPrivacyPolicy from '@/pages/AIPrivacyPolicy';
 import AITermsOfServicePage from '@/pages/AITermsOfServicePage';
 import Home from '@/pages/Home';
+import LegacyPrivacy from '@/pages/LegacyPrivacy';
 import MovieWatcht from '@/pages/MovieWatcht';
 
 const PortfolioLayout = lazy(() => import('./PortfolioLayout'));
@@ -18,9 +19,9 @@ export default function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path='/privacy' element={<Privacy language='en' />} />
-          <Route path='/privacy.html' element={<Privacy language='en' />} />
           <Route path='/privacy/nb' element={<Privacy language='nb' />} />
           <Route element={<PortfolioLayout />}>
+            <Route path='/privacy.html' element={<LegacyPrivacy />} />
             <Route path='/' element={<Home />} />
             <Route path='/moviewatcht' element={<MovieWatcht />} />
             <Route path='/ai' element={<AI />} />
