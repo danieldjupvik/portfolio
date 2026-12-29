@@ -12,7 +12,7 @@ npm run preview       # Preview production build
 npm run deploy        # Deploy to Vercel production
 ```
 
-Requires Node.js v20+ (use `nvm use` to switch via .nvmrc).
+Requires Node.js 24.x (use `nvm use` to switch via .nvmrc).
 
 ## Architecture
 

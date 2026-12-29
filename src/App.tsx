@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { Outlet, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import AI from '@/pages/AI';
@@ -9,7 +9,9 @@ import Home from '@/pages/Home';
 import LegacyPrivacy from '@/pages/LegacyPrivacy';
 import MovieWatcht from '@/pages/MovieWatcht';
 
-const PortfolioLayout = lazy(() => import('./PortfolioLayout'));
+const PortfolioLayout = lazy(() =>
+  import('./PortfolioLayout').catch(() => ({ default: () => <Outlet /> })),
+);
 const Privacy = lazy(() => import('./pages/Privacy'));
 
 export default function App() {

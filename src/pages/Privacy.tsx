@@ -1,5 +1,6 @@
 import '../scss/privacy.scss';
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   ArrowLeft,
   Globe,
@@ -31,6 +32,18 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
     document.documentElement.lang = language;
     document.title = `${copy.title} · MovieWatcht · ${copy.draft}`;
   }, [language, copy]);
+
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const beforePrint = () => flushSync(() => setPrinting(true));
+    const afterPrint = () => setPrinting(false);
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', beforePrint);
+      window.removeEventListener('afterprint', afterPrint);
+    };
+  }, []);
 
   const ids = copy.sections.map((section) => section.id);
   const [open, setOpen] = useState(() => {
@@ -84,8 +97,9 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
               return (
                 <details
                   key={id}
-                  open={open.includes(id)}
+                  open={printing || open.includes(id)}
                   onToggle={(event) => {
+                    if (printing) return;
                     const expanded = event.currentTarget.open;
                     setOpen((current) =>
                       current.includes(id) === expanded
