@@ -125,6 +125,13 @@ summary {
   letter-spacing: -0.015em;
   gap: 12px;
 }
+summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: inherit;
+}
 summary::-webkit-details-marker {
   display: none;
 }
@@ -231,6 +238,7 @@ footer a {
   * {
     color: black !important;
   }
+  .mark,
   header a,
   button,
   summary::after {

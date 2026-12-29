@@ -1,6 +1,7 @@
 import '../scss/privacy.scss';
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Globe,
@@ -30,6 +31,7 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
   const other = norwegian ? 'en' : 'nb';
   useEffect(() => {
     document.documentElement.lang = language;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101012');
     document.title = `${copy.title} · MovieWatcht · ${copy.draft}`;
   }, [language, copy]);
 
@@ -60,11 +62,17 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
   return (
     <>
       <meta name='robots' content='noindex' />
-      <meta name='theme-color' content='#101012' />
       <header>
         {fromPortfolio ? (
           <a
             href='/moviewatcht'
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              if (document.referrer.split(/[?#]/)[0] === event.currentTarget.href && history.length > 1) {
+                event.preventDefault();
+                history.back();
+              }
+            }}
             aria-label={norwegian ? 'Tilbake til MovieWatcht' : 'Back to MovieWatcht'}
           >
             <ArrowLeft aria-hidden />
@@ -73,10 +81,10 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
         ) : (
           <strong>MovieWatcht</strong>
         )}
-        <a href={link} hrefLang={other} lang={other}>
+        <Link to={link} replace hrefLang={other} lang={other}>
           <Globe aria-hidden />
           {norwegian ? 'English' : 'Bokmål'}
-        </a>
+        </Link>
       </header>
       <main>
         <div className='intro'>
@@ -111,8 +119,10 @@ export default function Privacy({ language }: { language: 'en' | 'nb' }) {
                   }}
                 >
                   <summary>
-                    <Icon aria-hidden />
-                    {title}
+                    <h2>
+                      <Icon aria-hidden />
+                      {title}
+                    </h2>
                   </summary>
                   {content}
                 </details>

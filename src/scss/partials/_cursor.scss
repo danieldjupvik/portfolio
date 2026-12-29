@@ -95,11 +95,11 @@ $cursor-color: #74f7d9;
 
 // Hide default cursor
 @media (hover: hover) and (pointer: fine) {
-  body {
+  .App {
     cursor: none;
-  }
 
-  a, button, input, textarea, select, [role="button"] {
-    cursor: none;
+    a, button, input, textarea, select, [role="button"] {
+      cursor: none;
+    }
   }
 }

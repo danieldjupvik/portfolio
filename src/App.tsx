@@ -12,7 +12,22 @@ import MovieWatcht from '@/pages/MovieWatcht';
 const PortfolioLayout = lazy(() =>
   import('./PortfolioLayout').catch(() => ({ default: () => <Outlet /> })),
 );
-const Privacy = lazy(() => import('./pages/Privacy'));
+function PrivacyLoadError({ language }: { language: 'en' | 'nb' }) {
+  const norwegian = language === 'nb';
+  return (
+    <div role="alert" lang={language}>
+      <h1>{norwegian ? 'Personvern' : 'Privacy'}</h1>
+      <p>{norwegian ? 'Kunne ikke laste siden.' : 'Couldn’t load the page.'}</p>
+      <button type='button' onClick={() => window.location.reload()}>
+        {norwegian ? 'Prøv igjen' : 'Try again'}
+      </button>
+    </div>
+  );
+}
+
+const Privacy = lazy(() =>
+  import('./pages/Privacy').catch(() => ({ default: PrivacyLoadError })),
+);
 
 export default function App() {
   return (
