@@ -149,7 +149,9 @@
 | `/ai`                  | **Daniel AI**      | AI service page with features and capabilities                     |
 | `/ai/privacy-policy`   | **Privacy Policy** | AI service privacy documentation                                   |
 | `/ai/terms-of-service` | **Terms**          | AI service terms of service                                        |
-| `/privacy`             | **Privacy**        | Main site privacy policy                                           |
+| `/privacy`             | **Privacy**        | MovieWatcht privacy policy in English                              |
+| `/privacy/nb`          | **Personvern**     | MovieWatcht privacy policy in Norwegian Bokmål                     |
+| `/privacy.html`        | **Legacy privacy** | Original MovieWatcht privacy policy                                |
 
 ---
 
@@ -158,7 +160,7 @@
 ### Prerequisites
 
 ```text
-Node.js  ≥ 20.x
+Node.js  24.x
 npm      ≥ 10.x
 ```
 

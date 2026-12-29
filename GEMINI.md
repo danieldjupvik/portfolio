@@ -4,12 +4,12 @@
 This is a personal portfolio website built with **React 19**, **TypeScript**, and **Vite**. It features a responsive design, custom styling via SCSS, and routing using `react-router-dom`. The project is deployed on Vercel and may include serverless functions or an Express API integration.
 
 ## Prerequisites & Setup
-- **Node.js:** Version 20.x (as specified in `.nvmrc` and `package.json`).
+- **Node.js:** Version 24.x (as specified in `.nvmrc` and `package.json`).
 - **Package Manager:** `npm`.
 
 ### Setup
 ```bash
-nvm use          # Switch to Node v20
+nvm use          # Switch to Node v24
 npm install      # Install dependencies
 ```
 
